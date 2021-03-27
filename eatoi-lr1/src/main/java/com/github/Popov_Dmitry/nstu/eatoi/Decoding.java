@@ -5,9 +5,9 @@ public class Decoding {
     int[] encodedMessageArr;
     int[][] matrixH;
 
-    public Decoding(int[] encodedMessageArr) { // (21,16,10)
+    public Decoding(int[] encodedMessageArr, Matrix matrix) { // (21,16,10)
         this.encodedMessageArr = encodedMessageArr;
-        matrixH = (new Matrix().getMatrixH());
+        matrixH = matrix.getMatrixH();
 
         int[][] encodedMessageT = new int [encodedMessageArr.length][1];
         for (int i=0; i<encodedMessageArr.length; i++)
@@ -38,9 +38,9 @@ public class Decoding {
 
         if (isZeroSyndrome) {
             System.out.println(" = 0");
-            System.out.println("The message was sent correctly");
-            System.out.print("Decoded message: ");
-            for (int i = 0; i < (new Matrix().getRowP()); i++)
+            System.out.println("Сообщение было передано корректно");
+            System.out.print("Декодированное сообщение: ");
+            for (int i = 0; i < matrix.getRowP(); i++)
                 System.out.print(encodedMessageArr[i]);
             System.out.println('\n');
         }

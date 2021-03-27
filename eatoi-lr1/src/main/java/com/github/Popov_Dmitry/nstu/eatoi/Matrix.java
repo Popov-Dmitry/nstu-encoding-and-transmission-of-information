@@ -1,56 +1,48 @@
 package com.github.Popov_Dmitry.nstu.eatoi;
 
+import java.math.BigInteger;
+
 public class Matrix {
 
-    private int[][] matrixP = {
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0},
-            {0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0},
-            {0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0},
-            {0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1},
-            {0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1},
-            {0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0},
-            {0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0},
-            {0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1},
-            {0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,1,0},
-            {0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,1},
-            {0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,1,0},
-            {0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,1},
-            {0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,1,1},
-            {0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,1,1},
-            {0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,1},
-            {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1}
-    };
+    private int[][] matrixP;
+    private int[][] matrixH;
 
-  private int[][] matrixH = {
-            {1,0,0,0,1,1,0,0,1,0,1,0,1,1,1,1,1,0,0,0,0},
-            {1,1,0,0,1,0,1,0,1,1,1,1,1,0,0,0,0,1,0,0,0},
-            {0,1,1,0,0,1,0,1,0,1,1,1,1,1,0,0,0,0,1,0,0},
-            {0,0,1,1,0,0,1,0,1,0,1,1,1,1,1,0,0,0,0,1,0},
-            {0,0,0,1,1,0,0,1,0,1,0,1,1,1,1,1,0,0,0,0,1}
-    };
+    private int rowH;
+    private int columnH;
+   private int rowP;
+   private int columnP;
 
-   private final int rowH = 5;
-   private final int columnH = 21;
-   private final int rowP = 16;
-   private final int columnP = 21;
+   public Matrix(int k, int n) {
 
-   public Matrix() {
+       rowP = k;
+       columnP = columnH = n;
+       rowH = n - k;
 
-     /*  for (int i = 0; i < rowP; i++) {
-           for (int j = 0; j < columnP; j++) {
-               System.out.print(matrixP[i][j] + "\t"); //вывод элементов массива
+       matrixP = new int[rowP][columnP]; // k = 16, n = 21
+       matrixH = new int[rowH][columnH]; // k = 16, n = 21
+
+       // Заполняем в матрице P единичную часть k x k
+       for (int i = 0; i < k; i++)
+           for (int j = 0; j < k; j++)
+               if (i == j) {
+                   matrixP[i][j]=1;
+               break;
+               }
+   }
+
+   public void fillingTheMatrixH() {
+       // Транспонируем матрицу Q в матрицу H [n-k][k]
+       for (int i = 0; i < rowH; i++) {
+           for (int j = 0; j < rowP; j++) {
+               matrixH[i][j] = matrixP[j][i+rowP];
            }
-           System.out.println();
        }
 
-       System.out.println();*/
+       for (int i = 0; i < rowH; i++)
+           for (int j = rowP; j < columnH; j++)
+               if ((i+rowP) == j)
+                   matrixH[i][j] = 1;
 
-       /*for (int i = 0; i < rowH; i++) {
-           for (int j = 0; j < columnH; j++) {
-               System.out.print(matrixH[i][j] + "\t"); //вывод элементов массива
-           }
-           System.out.println();
-       }*/
    }
 
     public int getRowP() {
@@ -71,5 +63,20 @@ public class Matrix {
 
     public int getColumnH() {
         return columnH;
+    }
+
+    public void setMatrixEll(int newEll, int i, int j) {
+       matrixP[i][j+rowP] = newEll;
+    }
+
+    public void matrixPrint () {
+        for (int i = 0; i < rowH; i++) {
+            for (int j = 0; j < columnH; j++) {
+                System.out.print(matrixH[i][j] + "\t"); //вывод элементов массива
+            }
+            System.out.println();
+        }
+
+        System.out.println();
     }
 }

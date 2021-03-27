@@ -20,7 +20,7 @@ public class Coding {
             }
 
 
-        System.out.print("Encoded message: ");
+        System.out.print("Закодированное сообщение: ");
         for (int j : encodedMessageArr) {
             System.out.print(j);
         }
