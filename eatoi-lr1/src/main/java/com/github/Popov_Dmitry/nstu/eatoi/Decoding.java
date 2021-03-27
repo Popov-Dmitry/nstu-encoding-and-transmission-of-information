@@ -30,7 +30,7 @@ public class Decoding {
         boolean isZeroSyndrome = true;
 
         for (int i : s) {
-            if (s[i] != 0) {
+            if (i != 0) {
                 isZeroSyndrome = false;
                 break;
             }
@@ -40,11 +40,17 @@ public class Decoding {
             System.out.println(" = 0");
             System.out.println("Сообщение было передано корректно");
             System.out.print("Декодированное сообщение: ");
-            for (int i = 0; i < matrix.getRowP(); i++)
-                System.out.print(encodedMessageArr[i]);
+            int[] decodedMessageArr = new int[matrix.getRowP()];
+            for (int i = 0; i < matrix.getRowP(); i++) {
+                decodedMessageArr[i] = encodedMessageArr[i];
+                System.out.print(decodedMessageArr[i]);
+            }
             System.out.println('\n');
         }
-        else System.out.println("Message sent incorrectly\n");
+        else {
+            System.out.println("\nСообщение было передано с ошибками\n");
+            VectorsAndSyndromes vectorsAndSyndromes = new VectorsAndSyndromes(3, matrix, s, encodedMessageArr);
+        }
 
     }
 }

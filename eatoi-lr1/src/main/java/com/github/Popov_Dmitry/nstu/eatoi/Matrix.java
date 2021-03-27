@@ -1,7 +1,5 @@
 package com.github.Popov_Dmitry.nstu.eatoi;
 
-import java.math.BigInteger;
-
 public class Matrix {
 
     private int[][] matrixP;
@@ -63,6 +61,10 @@ public class Matrix {
 
     public int getColumnH() {
         return columnH;
+    }
+
+    public int getRowH() {
+        return rowH;
     }
 
     public void setMatrixEll(int newEll, int i, int j) {

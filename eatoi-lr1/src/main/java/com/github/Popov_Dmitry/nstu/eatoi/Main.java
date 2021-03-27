@@ -73,9 +73,11 @@ public class Main {
             case 0: System.exit(0);
 
             default:
-                System.out.println("Enter 1 or 2");
+                System.out.println("Выберите 1 или 2");
         }
         }
+
+
     }
 }
 
