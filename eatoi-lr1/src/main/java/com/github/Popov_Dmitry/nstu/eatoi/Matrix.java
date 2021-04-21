@@ -47,33 +47,19 @@ public class Matrix {
 
    }
 
-    public int getRowP() {
-        return rowP;
-    }
+    public int getRowP() { return rowP; }
 
-    public int getColumnP() {
-        return columnP;
-    }
+    public int getColumnP() { return columnP; }
 
-    public int[][] getMatrixP() {
-        return matrixP;
-    }
+    public int[][] getMatrixP() { return matrixP; }
 
-    public int[][] getMatrixH() {
-        return matrixH;
-    }
+    public int[][] getMatrixH() { return matrixH; }
 
-    public int getColumnH() {
-        return columnH;
-    }
+    public int getColumnH() { return columnH; }
 
-    public int getRowH() {
-        return rowH;
-    }
+    public int getRowH() { return rowH; }
 
-    public void setMatrixEll(int newEll, int i, int j) {
-       matrixP[i][j+rowP] = newEll;
-    }
+    public void setMatrixEll(int newEll, int i, int j) { matrixP[i][j+rowP] = newEll; }
 
     public void matrixPrint () {
         for (int i = 0; i < rowH; i++) {

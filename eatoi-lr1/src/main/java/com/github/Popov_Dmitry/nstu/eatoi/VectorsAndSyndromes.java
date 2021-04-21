@@ -1,13 +1,12 @@
 package com.github.Popov_Dmitry.nstu.eatoi;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class VectorsAndSyndromes {
 
-    private Matrix matrix;
-    private int r;
+    private final Matrix matrix;
+    private final int r;
     private int foundedD;
     private final List<int[]> probablyVectors = new ArrayList<>();
     private final List<int[]> vectors = new ArrayList<>();
@@ -15,8 +14,6 @@ public class VectorsAndSyndromes {
     public VectorsAndSyndromes(Matrix matrix, int[] originalSyndrome, int[] origEncodedMessageArr) {
         foundedD = matrix.getN();
         this.matrix = matrix;
-//        int t = (int)Math.floor((d - 1)/2);
-//        System.out.println("t = " + t);
 
         int n = matrix.getColumnH();
 
@@ -129,17 +126,7 @@ public class VectorsAndSyndromes {
 
 }
 
-    public void matrixPrint (int[][] matr) {
-        for (int i = 0; i < matr.length; i++) {
-            for (int j = 0; j < matr[0].length; j++) {
-                System.out.print(matr[i][j] + "\t"); //вывод элементов массива
-            }
-            System.out.println("\n");
-        }
-    }
-
-
-    public void vectors() {
+    private void vectors() {
         for (int i = 0; i < Math.pow(2, matrix.getK()); i++) {
             String binary = Integer.toBinaryString(i);
             while(binary.length() != matrix.getK()) {
@@ -169,11 +156,7 @@ public class VectorsAndSyndromes {
                 }
             }
 
-
             probablyVectors.add(newVector);
-
-            //Будем искать d
-
         }
 //        System.out.println("Векторов: " + probablyVectors.size()); //65536 unikal'nix vectorov
 //        System.out.println("d = " + foundedD);
