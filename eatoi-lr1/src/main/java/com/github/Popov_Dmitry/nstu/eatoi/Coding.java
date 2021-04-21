@@ -2,11 +2,13 @@ package com.github.Popov_Dmitry.nstu.eatoi;
 
 public class Coding {
 
+    int[] encodedMessageArr;
+
     public Coding(int[] messageArr, Matrix matrix)
     {
         int[][] matrixP = matrix.getMatrixP();
 
-        int[] encodedMessageArr = new int[matrix.getColumnP()];
+        encodedMessageArr = new int[matrix.getColumnP()];
 
             for (int i = 0; i < matrix.getColumnP(); i++) {
                 for (int j = 0; j < matrix.getRowP(); j++) {
@@ -17,13 +19,16 @@ public class Coding {
                 encodedMessageArr[i] = encodedMessageArr[i] % 2;
             }
 
-
-            for (int i = 0; i < matrix.getColumnP(); i++) {
-                System.out.print(encodedMessageArr[i]);
-            }
-            System.out.println();
-
-
        }
 
+    public int[] getEncodedMessageArr() { return encodedMessageArr; }
+
+    public void printEncodedMessageArr() {
+        System.out.print("Закодированное сообщение: ");
+        for (int j : encodedMessageArr) {
+            System.out.print(j);
+        }
+        System.out.println();
+        System.out.println();
+    }
 }
