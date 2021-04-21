@@ -49,7 +49,7 @@ public class Decoding {
         }
         else {
             System.out.println("\nСообщение было передано с ошибками\n");
-            VectorsAndSyndromes vectorsAndSyndromes = new VectorsAndSyndromes(3, matrix, s, encodedMessageArr);
+            VectorsAndSyndromes vectorsAndSyndromes = new VectorsAndSyndromes(matrix, s, encodedMessageArr);
         }
 
     }

@@ -9,9 +9,13 @@ public class Matrix {
     private int columnH;
    private int rowP;
    private int columnP;
+   private int k;
+   private int n;
 
    public Matrix(int k, int n) {
 
+       this.k = k;
+       this.n = n;
        rowP = k;
        columnP = columnH = n;
        rowH = n - k;
@@ -80,5 +84,13 @@ public class Matrix {
         }
 
         System.out.println();
+    }
+
+    public int getK() {
+        return k;
+    }
+
+    public int getN() {
+        return n;
     }
 }

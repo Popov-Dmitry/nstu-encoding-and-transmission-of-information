@@ -19,17 +19,16 @@ public class Coding {
                 encodedMessageArr[i] = encodedMessageArr[i] % 2;
             }
 
+       }
 
+    public int[] getEncodedMessageArr() { return encodedMessageArr; }
+
+    public void printEncodedMessageArr() {
         System.out.print("Закодированное сообщение: ");
         for (int j : encodedMessageArr) {
             System.out.print(j);
         }
-            System.out.println("\n");
-
-
-       }
-
-    public int[] getEncodedMessageArr() {
-        return encodedMessageArr;
+        System.out.println();
+        System.out.println();
     }
 }

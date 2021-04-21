@@ -1,35 +1,77 @@
 package com.github.Popov_Dmitry.nstu.eatoi;
 
-import org.w3c.dom.ls.LSOutput;
-
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class VectorsAndSyndromes {
 
-    public VectorsAndSyndromes(int d, Matrix matrix, int[] originalSyndrome, int[] origEncodedMessageArr) {
+    private Matrix matrix;
+    private int r;
+    private int foundedD;
+    private final List<int[]> probablyVectors = new ArrayList<>();
+    private final List<int[]> vectors = new ArrayList<>();
 
-        int t = (int)Math.floor((d - 1)/2);
-        System.out.println("t = " + t);
+    public VectorsAndSyndromes(Matrix matrix, int[] originalSyndrome, int[] origEncodedMessageArr) {
+        foundedD = matrix.getN();
+        this.matrix = matrix;
+//        int t = (int)Math.floor((d - 1)/2);
+//        System.out.println("t = " + t);
 
         int n = matrix.getColumnH();
 
-        // Получаем матрицу векторов
-        int [][] vMatr = new int[(int)Math.pow(n,t)][n];
-        int [][] sMatr = new int[(int)Math.pow(n,t)][matrix.getRowH()];
+        vectors();
 
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < n; j++)
-                if (i == j) {
-                    vMatr[i][j] = 1;
-                    break;
+        if (foundedD % 2 == 0) {
+            r = (foundedD - 2) / 2; //s = r + 1
+        }
+        else {
+            r = (foundedD - 1) / 2;
+        }
+//        System.out.println("Количество исправляемых ошибок: " + r);
+
+
+        for (int i = 1; i < Math.pow(2, matrix.getN()); i++) {
+            String binary = Integer.toBinaryString(i);
+            while (binary.length() != matrix.getN()) {
+                binary = "0" + binary;
+            }
+
+            char[] chars = binary.toCharArray();
+
+            int[] nums = new int[matrix.getN()];
+            for (int j = 0; j < matrix.getN(); j++) {
+                nums[j] = Integer.parseInt(String.valueOf(chars[j]));
+            }
+            int onesCount = 0;
+            for (int num : nums) {
+                if (num == 1) {
+                    onesCount++;
                 }
+            }
+            if (onesCount <= r) {
+                vectors.add(nums);
+//                System.out.println(Arrays.toString(nums));
+            }
+        }
+
+        int [][] vMatr = new int[vectors.size()][vectors.get(0).length];
+
+        for (int i = 0; i < vectors.size(); i++) {
+            vMatr[i] = vectors.get(i);
+//            System.out.println(Arrays.toString(vMatr[i]));
+        }
+
+
+        int [][] sMatr = new int[vectors.size()][matrix.getRowH()];
 
         int[][] vT = new int[n][1];
 
         // Получаем матрицу с синдромами
-        for (int i = 0; i < (int)Math.pow(n,t); i++) { // Для каждого массива, хранящего вектор
-            for (int j=0; j < n; j++) // Превращаем вектор в колонку
-                 vT[j][0] = vMatr[i][j];
+        for (int i = 0; i < vectors.size(); i++) { // Для каждого массива, хранящего вектор
+            for (int j = 0; j < n; j++) // Превращаем вектор в колонку
+                vT[j][0] = vMatr[i][j];
+
 
             int[][] matrixH = matrix.getMatrixH();
 
@@ -51,7 +93,6 @@ public class VectorsAndSyndromes {
 //        System.out.println("\nСиндромы: \n");
 //        matrixPrint(sMatr);
 
-        boolean flag = false;
         int syndromeNumber = -1;
 
         // Поиск номера синдрома и вектора, в которых ошибка
@@ -66,18 +107,23 @@ public class VectorsAndSyndromes {
 
                     break;
                 }
-        System.out.println("Номер синдрома в таблице = " + syndromeNumber ); // Счет номеров синдромов идет с 0!
+//        System.out.println("Номер синдрома в таблице = " + syndromeNumber ); // Счет номеров синдромов идет с 0!!!!!
 
         // Исправляем ошибку в сообщении
-        for (int i = 0; i < vMatr[0].length; i++)
-            origEncodedMessageArr[i] = (origEncodedMessageArr[i] + vMatr[syndromeNumber][i]) % 2;
+        if (syndromeNumber != -1) {
+            for (int i = 0; i < vMatr[0].length; i++)
+                origEncodedMessageArr[i] = (origEncodedMessageArr[i] + vMatr[syndromeNumber][i]) % 2;
 
-        System.out.print("Исправленное сообщение: ");
+            System.out.print("Исправленное сообщение: ");
 
-        int[] decodedMessageArr = new int[matrix.getRowP()];
-        for (int i = 0; i < matrix.getRowP(); i++) {
-            decodedMessageArr[i] = origEncodedMessageArr[i];
-            System.out.print(decodedMessageArr[i]);
+            int[] decodedMessageArr = new int[matrix.getRowP()];
+            for (int i = 0; i < matrix.getRowP(); i++) {
+                decodedMessageArr[i] = origEncodedMessageArr[i];
+                System.out.print(decodedMessageArr[i]);
+            }
+        }
+        else {
+            System.out.println("Сообщение не может быть исправлено, т.к. в нем допущено больше " + r + " ошибок");
         }
         System.out.println("\n");
 
@@ -90,5 +136,46 @@ public class VectorsAndSyndromes {
             }
             System.out.println("\n");
         }
+    }
+
+
+    public void vectors() {
+        for (int i = 0; i < Math.pow(2, matrix.getK()); i++) {
+            String binary = Integer.toBinaryString(i);
+            while(binary.length() != matrix.getK()) {
+                binary = "0" + binary;
+            }
+
+            char[] chars = binary.toCharArray();
+
+            int[] nums = new int[matrix.getK()];
+            for (int j = 0; j < matrix.getK(); j++) {
+                nums[j] = Integer.parseInt(String.valueOf(chars[j]));
+            }
+
+
+            int[] newVector = new Coding(nums, matrix).getEncodedMessageArr();
+
+
+            for (int[] probablyVector : probablyVectors) {
+                int diffInPos = 0;
+                for (int k = 0; k < probablyVector.length; k++) {
+                    if (probablyVector[k] != newVector[k]) {
+                        diffInPos++;
+                    }
+                }
+                if (diffInPos < foundedD) {
+                    foundedD = diffInPos;
+                }
+            }
+
+
+            probablyVectors.add(newVector);
+
+            //Будем искать d
+
+        }
+//        System.out.println("Векторов: " + probablyVectors.size()); //65536 unikal'nix vectorov
+//        System.out.println("d = " + foundedD);
     }
 }
