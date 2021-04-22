@@ -72,11 +72,7 @@ public class Matrix {
         System.out.println();
     }
 
-    public int getK() {
-        return k;
-    }
+    public int getK() { return k; }
 
-    public int getN() {
-        return n;
-    }
+    public int getN() { return n; }
 }

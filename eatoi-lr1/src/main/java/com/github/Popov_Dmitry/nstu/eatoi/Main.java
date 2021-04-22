@@ -28,7 +28,7 @@ public class Main {
             }
 
         matrix.fillingTheMatrixH();
-        matrix.matrixPrint();
+//        matrix.matrixPrint();
 
         while (true) {
             System.out.println("0 - Выход\n1 - Кодирование\n2 - Декодирование");

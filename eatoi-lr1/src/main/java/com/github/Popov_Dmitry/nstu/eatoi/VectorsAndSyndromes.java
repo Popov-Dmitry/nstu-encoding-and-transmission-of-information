@@ -159,6 +159,6 @@ public class VectorsAndSyndromes {
             probablyVectors.add(newVector);
         }
 //        System.out.println("Векторов: " + probablyVectors.size()); //65536 unikal'nix vectorov
-//        System.out.println("d = " + foundedD);
+        System.out.println("d = " + foundedD);
     }
 }
