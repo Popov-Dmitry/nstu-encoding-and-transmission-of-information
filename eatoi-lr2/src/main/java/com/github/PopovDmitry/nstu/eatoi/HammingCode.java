@@ -1,7 +1,6 @@
 package com.github.PopovDmitry.nstu.eatoi;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Hashtable;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -31,7 +30,6 @@ public class HammingCode {
                 } else {
                     encodedMessage[i] = -1;
                 }
-        System.out.println("Сообщение со сдвигами: " + Arrays.toString(encodedMessage));
 
         Hashtable<Integer, List<Integer>> hashtable = new Hashtable<>();
 
@@ -82,7 +80,7 @@ public class HammingCode {
 
         // Сдвинем enMas на 1 вправо, для установки индексов с 1
         int[] encodedMessage = new int[n + 1];
-        if (n + 1 - 1 >= 0) System.arraycopy(encodedMessage0, 0, encodedMessage, 1, n + 1 - 1);
+        if (n >= 0) System.arraycopy(encodedMessage0, 0, encodedMessage, 1, n);
 
         List<Integer> rsList = new ArrayList<>();
 
