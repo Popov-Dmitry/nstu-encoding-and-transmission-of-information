@@ -52,7 +52,7 @@ public class Main {
 
     public static int[] input() {
         String message = scanner.next();
-        message = new StringBuilder(message).reverse().toString(); // Надо ли при декодинге?
+        message = new StringBuilder(message).reverse().toString();
 
         int[] inputArr = new int[message.length()];
 

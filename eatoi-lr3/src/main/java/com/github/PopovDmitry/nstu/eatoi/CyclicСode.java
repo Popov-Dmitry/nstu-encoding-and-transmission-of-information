@@ -1,9 +1,6 @@
 package com.github.PopovDmitry.nstu.eatoi;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class CyclicСode {
 
@@ -38,7 +35,10 @@ public class CyclicСode {
 
     public static void decodingCC(int [] encodedMessage, int [] polynomialCoefficients){
 
-        List<int []> result = divisionOfPolynomials(encodedMessage, polynomialCoefficients);
+        int[] encodedMessage2 = new int[encodedMessage.length];
+        System.arraycopy(encodedMessage, 0, encodedMessage2, 0, encodedMessage.length);
+
+        List<int []> result = divisionOfPolynomials(encodedMessage2, polynomialCoefficients);
 
         int s = 0;
 
@@ -59,13 +59,100 @@ public class CyclicСode {
 
             System.out.println();
         } else { // Сообщение было передано с ошибками
-            errorCorrection(encodedMessage, polynomialCoefficients, encodedMessage);
+            errorCorrection(encodedMessage, polynomialCoefficients, result);
         }
     }
 
-    public static void errorCorrection(int[] encodedMessage, int[] polynomialCoefficients, int[] syndrome) {
+
+    public static void errorCorrection(int[] encodedMessage, int[] polynomialCoefficients, List<int[]> result) {
+
+        Hashtable<String, List<int[]>> tableVS = vectorsAndSyndromes(encodedMessage.length, polynomialCoefficients);
+        List<int[]> syndromeTable = tableVS.get("s");
+        List<int[]> vectorsTable = tableVS.get("v");
+//        System.out.println("Таблица векторов: " );
+//         for (int[] v : vectorsTable) {
+//            System.out.println(Arrays.toString(v));
+//        }
+
+        int[] syndrome = result.get(0);
+//        System.out.println("Исходное сообщение: " + Arrays.toString(encodedMessage) + "/nЧастное: " + Arrays.toString(result.get(1)) + "\nОстаток/Syndrome: " + Arrays.toString(result.get(0)));
+
+
+        boolean a = false;
+
+        while (!a) {
+
+            boolean c = false;
+
+            for (int i = 0; i < syndromeTable.size(); i++) { // Просматриваем таблицу синдромов
+
+                if (Arrays.equals(syndrome, syndromeTable.get(i))) {        // если нашли совпадение, то исправляем ошибку
+
+                    for (int j = 0; j < vectorsTable.get(i).length; j++) {
+                        encodedMessage[j] = (vectorsTable.get(i)[j] + encodedMessage[j]) % 2; // коррекция сообщения
+                    }
+
+//                System.out.println("\nДанному синдрому соответствует вектор: " + Arrays.toString(vectorsTable.get(i)));
+//                System.out.println("Исправленное закодированное сообщение: "+ Arrays.toString(encodedMessage));
+
+                    List<int[]> answer = divisionOfPolynomials(encodedMessage, polynomialCoefficients); // декодирование скорректируемого сообщения
+
+                    boolean flagPrint = false;                          // Вывод на экран
+                    System.out.print("Декодированное сообщение: ");
+                    for (int k = answer.get(1).length - 1; k > -1; k--) {
+                        if (answer.get(1)[k] == 1) flagPrint = true;
+                        if (flagPrint)
+                            System.out.print(answer.get(1)[k]);
+                    }
+                    System.out.println();
+
+                    a = true;
+                    c = true;
+                    break;
+                }
+            }
+
+            // Выполняем сдвиг
+           if (!c) {
+
+//            for (int j = syndrome.length-1; j > 0; j--) {
+//                syndrome[j] = syndrome[j - 1];
+//            }
+//            syndrome[0] = 0;
+
+            for (int j = encodedMessage.length-1; j > 0; j--) {
+                encodedMessage[j] = encodedMessage[j - 1];
+            }
+            encodedMessage[0] = 0;
+
+            //Рассчитываем новый синдром
+               int[] encodedMessage2 = new int[encodedMessage.length];
+               System.arraycopy(encodedMessage, 0, encodedMessage2, 0, encodedMessage.length);
+
+               System.arraycopy(syndrome, 0, divisionOfPolynomials(encodedMessage2, polynomialCoefficients).get(0), 0, syndrome.length);
+
+            boolean b = false;
+
+            for (int k : encodedMessage) {
+                if (k == 1) {
+                    b = true;
+                }
+            }
+
+            if (!b) {
+                a = true;
+                System.out.println("Такой синдром не найден");
+            }
+
+        }
+
+    }
+
+    }
+
+
+    public static Hashtable<String, List<int[]>> vectorsAndSyndromes(int n, int[] polynomialCoefficients) {
         int d = 0, r;
-        int k = encodedMessage.length - polynomialCoefficients.length + 1;
 
         for (int polynomialCoefficient : polynomialCoefficients) {
             if (polynomialCoefficient == 1) {
@@ -83,16 +170,16 @@ public class CyclicСode {
         List<int []> vectorsTable = new ArrayList<>();
         List<int []> syndromeTable = new ArrayList<>();
 
-        for (int i = 1; i < Math.pow(2, k); i++) {
+        for (int i = 1; i < Math.pow(2, n); i++) {
             String binary = Integer.toBinaryString(i);
-            if (binary.length() != k || binary.startsWith("0")) {
+            if (binary.length() != n || binary.startsWith("0")) {
                 continue;
             }
 
             char[] chars = binary.toCharArray();
 
-            int[] nums = new int[k];
-            for (int j = 0; j < k; j++) {
+            int[] nums = new int[n];
+            for (int j = 0; j < n; j++) {
                 nums[j] = Integer.parseInt(String.valueOf(chars[j]));
             }
 
@@ -109,9 +196,13 @@ public class CyclicСode {
                     nums2[j] = nums[nums.length-1-j];
                 }
 
-                nums = nums2;
-                vectorsTable.add(nums);
-                System.out.println("Вектор: " + Arrays.toString(nums));
+                System.arraycopy(nums2, 0, nums, 0, nums.length);
+
+                int[] a = new int[nums2.length];
+                System.arraycopy(nums2, 0, a, 0, nums2.length);
+
+                vectorsTable.add(a);
+               // System.out.println("Вектор: " + Arrays.toString(a));
 
                 syndromeTable.add((divisionOfPolynomials(nums,polynomialCoefficients)).get(0));
 
@@ -119,9 +210,19 @@ public class CyclicСode {
 
         }
         System.out.println();
-        for (int[] s : syndromeTable) {
-            System.out.println("Синдром: " + Arrays.toString(s));
-        }
+//        for (int[] s : syndromeTable) {
+//            System.out.println("Синдром: " + Arrays.toString(s));
+//        }
+        Hashtable<String, List<int[]>> tableVS = new Hashtable<>();
+        tableVS.put("v",vectorsTable);
+        tableVS.put("s",syndromeTable);
+
+//        System.out.println("Таблица векторов: " );
+//        for (int[] v : vectorsTable) {
+//            System.out.println(Arrays.toString(v));
+//        }
+
+        return tableVS;
     }
 
     public static List<int []> divisionOfPolynomials(int [] dividend, int [] divider) {
