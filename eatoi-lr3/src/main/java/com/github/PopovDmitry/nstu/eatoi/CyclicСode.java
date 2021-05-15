@@ -66,6 +66,10 @@ public class CyclicСode {
 
     public static void errorCorrection(int[] encodedMessage, int[] polynomialCoefficients, List<int[]> result) {
 
+//        System.out.println("Сообщение пришло в errorCorrection: "+ Arrays.toString(encodedMessage));
+        int[] encodedMessageOrig = new int[encodedMessage.length];
+        System.arraycopy(encodedMessage, 0, encodedMessageOrig, 0, encodedMessage.length);
+
         Hashtable<String, List<int[]>> tableVS = vectorsAndSyndromes(encodedMessage.length, polynomialCoefficients);
         List<int[]> syndromeTable = tableVS.get("s");
         List<int[]> vectorsTable = tableVS.get("v");
@@ -79,6 +83,7 @@ public class CyclicСode {
 
 
         boolean a = false;
+        int poz = 0;
 
         while (!a) {
 
@@ -86,7 +91,7 @@ public class CyclicСode {
 
             for (int i = 0; i < syndromeTable.size(); i++) { // Просматриваем таблицу синдромов
 
-                if (Arrays.equals(syndrome, syndromeTable.get(i))) {        // если нашли совпадение, то исправляем ошибку
+                if (Arrays.equals(syndrome, syndromeTable.get(i)) && poz==0) {        // если нашли совпадение, то исправляем ошибку
 
                     for (int j = 0; j < vectorsTable.get(i).length; j++) {
                         encodedMessage[j] = (vectorsTable.get(i)[j] + encodedMessage[j]) % 2; // коррекция сообщения
@@ -110,26 +115,63 @@ public class CyclicСode {
                     c = true;
                     break;
                 }
+
+                if (Arrays.equals(syndrome, syndromeTable.get(i)) && poz!=0) {
+//                    System.out.println("Нужно сдвинуть найденный вектор на " + poz + " позиций");
+
+                    for (int j = 0; j < vectorsTable.get(i).length-poz; j++) {
+                        vectorsTable.get(i)[j] = vectorsTable.get(i)[j+poz];
+                    }
+                    for (int j = vectorsTable.get(i).length-1; j >= vectorsTable.get(i).length-poz; j--) {
+                        vectorsTable.get(i)[j] = 0;
+                    }
+
+//                    System.out.println("Сообщение до исправления: "+ Arrays.toString(encodedMessage));
+
+                    for (int j = 0; j < vectorsTable.get(i).length; j++) {
+                        encodedMessageOrig[j] = (vectorsTable.get(i)[j] + encodedMessageOrig[j]) % 2; // коррекция сообщения
+                    }
+
+                System.out.println("\nДанному синдрому соответствует вектор: " + Arrays.toString(vectorsTable.get(i)));
+                System.out.println("Исправленное закодированное сообщение: "+ Arrays.toString(encodedMessageOrig));
+
+                    List<int[]> answer = divisionOfPolynomials(encodedMessageOrig, polynomialCoefficients); // декодирование скорректируемого сообщения
+
+                    boolean flagPrint = false;                          // Вывод на экран
+                    System.out.print("Декодированное сообщение: ");
+                    for (int k = answer.get(1).length - 1; k > -1; k--) {
+                        if (answer.get(1)[k] == 1) flagPrint = true;
+                        if (flagPrint)
+                            System.out.print(answer.get(1)[k]);
+                    }
+                    System.out.println();
+
+                    poz = 0;
+                    a = true;
+                    c = true;
+                    break;
+                }
             }
 
             // Выполняем сдвиг
            if (!c) {
 
-//            for (int j = syndrome.length-1; j > 0; j--) {
-//                syndrome[j] = syndrome[j - 1];
+
+//            for (int j = encodedMessage.length-1; j > 0; j--) {
+//                encodedMessage[j] = encodedMessage[j - 1];
 //            }
-//            syndrome[0] = 0;
+//            encodedMessage[0] = 0;
 
-            for (int j = encodedMessage.length-1; j > 0; j--) {
-                encodedMessage[j] = encodedMessage[j - 1];
-            }
-            encodedMessage[0] = 0;
+            //Рассчитываем новое сообщение и синдром
+               int[] encodedMessage2 = new int[encodedMessage.length+1];
+               System.arraycopy(encodedMessage, 0, encodedMessage2, 1, encodedMessage.length);
+               encodedMessage2[0] = 0;
 
-            //Рассчитываем новый синдром
-               int[] encodedMessage2 = new int[encodedMessage.length];
-               System.arraycopy(encodedMessage, 0, encodedMessage2, 0, encodedMessage.length);
+               poz++;
 
-               System.arraycopy(syndrome, 0, divisionOfPolynomials(encodedMessage2, polynomialCoefficients).get(0), 0, syndrome.length);
+               encodedMessage = encodedMessage2;
+
+               System.arraycopy(divisionOfPolynomials(encodedMessage2, polynomialCoefficients).get(0), 0, syndrome, 0, syndrome.length);
 
             boolean b = false;
 
@@ -266,5 +308,22 @@ public class CyclicСode {
         return divisionResult;
     }
 
-
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
