@@ -1,8 +1,6 @@
 package com.github.PopovDmitry.nstu.eatoi;
 
-import java.util.Arrays;
 import java.util.Scanner;
-
 
 public class Main {
 
@@ -29,8 +27,7 @@ public class Main {
 
                     int[] messageArr = input();
 
-                    CyclicСode.codingCC(messageArr, polynomialCoefficients);
-
+                    CyclicCode.codingCC(messageArr, polynomialCoefficients);
                 }
 
                 case 2 -> {
@@ -38,7 +35,7 @@ public class Main {
 
                     int[] encodedMessage = input();
 
-                    CyclicСode.decodingCC(encodedMessage, polynomialCoefficients);
+                    CyclicCode.decodingCC(encodedMessage, polynomialCoefficients);
                 }
 
                 case 0 -> System.exit(0);
@@ -46,7 +43,6 @@ public class Main {
                 default -> System.out.println("Выберите 1 или 2");
             }
         }
-
 
     }
 
